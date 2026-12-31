@@ -2,49 +2,123 @@
 
 **v0.0.41 · Meitou Client 0.57.0 · API 11 · Single player**
 
-An unofficial C# port by lolulile of [mxork’s Player Outpost NPCs](https://github.com/mxork/kenshi-PlayerOutpostNPCs). Invite NPC squads to live and trade in buildings at your own outposts. RE_Kenshi and the original plugin are not required.
+An unofficial C# port by lolulile of [mxork's Player Outpost NPCs](https://github.com/mxork/kenshi-PlayerOutpostNPCs).
 
-## Installation and use
+This plugin allows NPC squads to move into buildings at your own outposts, including shopkeepers, bartenders, guards and other residents.
 
-When upgrading from a development build, disable the old plugin before enabling this one. The plugin ID has changed. Check your settings after switching.
+Originally developed for personal use while migrating from RE_Kenshi to Meitou Client.
 
-開発版から移行する場合は旧版を無効にしてから本版を有効にしてください。プラグインIDの変更に伴い、移行後に設定をご確認ください。
+## Download / ダウンロード
 
-1. Build from source using the instructions below. Close Meitou Client and back up your save.
-2. Copy the entire `artifacts/PlayerOutpostNPCs_Meitou_Fork` folder into the `mods` directory of the Kenshi installation selected in Meitou Launcher.
-3. Enable the mod in the launcher. Select a completed building at your outpost and choose **Add resident**. Check the receiving faction before confirming.
-4. Choose **NONE** to keep existing furniture. **Selecting an interior preset removes existing furniture.** Eviction returns ownership and removes the residents, preset furnishings and shop stock. It cannot undo furniture replacement.
+**[Download the latest release / 最新版をダウンロード](https://github.com/lolulile/PlayerOutpostNPCs-Meitou-Fork/releases/latest)**
 
-The optional Resident AI button and debug logging are off by default. This port does not include the experimental Town squads, standalone ownership transfer or outdoor work options. Back up your original save before switching clients. Pending squad regeneration is specific to the Meitou port.
+Download the `_Install.zip` file from Assets. No compilation is required.
+
+Assetsから末尾が `_Install.zip` のファイルをダウンロードしてください。
+ご自身でビルドする必要はありません。
+
+## Installation
+
+1. Download and extract the installation ZIP.
+2. Copy the `PlayerOutpostNPCs_Meitou_Fork` folder into your Kenshi `mods` directory.
+3. Enable the mod in Meitou Launcher.
+
+RE_Kenshi and the original plugin are not required.
+
+## Usage
+
+Select a completed building at your outpost and choose **Add resident**.
+Select a faction, squad and interior layout.
+
+Choose **NONE** to keep existing furniture.
+
+**Selecting an interior preset removes existing furniture. This cannot be undone by evicting the residents.**
+
+The Resident AI button and debug logging are disabled by default.
+
+## Save Compatibility
+
+This plugin supports existing saves created with the original RE_Kenshi version.
+Compatibility in the opposite direction has also been tested.
+
+Please back up your saves before switching clients.
+
+## Differences from the original
+
+- Designed specifically for Meitou Client.
+- Some NPC behaviour and AI processing may differ due to differences between the two game clients.
+- Experimental features such as Town squads, standalone ownership transfer and outdoor work extensions are not included.
+- Pending squad regeneration information is specific to the Meitou version.
 
 ## 日本語
 
-[原作のWorkshopページ](https://steamcommunity.com/sharedfiles/filedetails/?id=3852227314)で公開されているmxork氏のMODをMeitou Client向けに移植した非公式版です。プレイヤー拠点の建物に商人や衛兵などのNPC部隊を入居させることができます。シングルプレイ用です。RE_Kenshiおよび原作プラグインは不要です。
+[mxork氏のPlayer Outpost NPCs](https://steamcommunity.com/sharedfiles/filedetails/?id=3852227314)をMeitou Client向けに移植した非公式版です。
 
-1. 下記の手順でビルドし、ゲームを終了してセーブをバックアップします。
-2. Meitou Launcherで指定したKenshiフォルダーの `mods` に `artifacts/PlayerOutpostNPCs_Meitou_Fork` フォルダーをそのままコピーします。
-3. ランチャーで有効にし、自拠点の完成済み建物を選択して「入居者を追加」を押します。確定前に所有権の移転先を確認してください。
-4. 家具を残す場合は「NONE」を選びます。**内装プリセットを選ぶと既存の家具が撤去されます。** 退去すると所有権が戻り、住人・追加内装・販売商品が撤去されます。プリセットで置き換えた元の家具は復元されません。
+プレイヤー拠点の建物に商人、バーテンダー、衛兵などのNPC部隊を入居させることができます。
 
-「入居者AI」とデバッグログは初期設定でOFFです。原作の実験的機能のうち、町所属部隊、設備単体の所有権譲渡、屋外作業の拡張は含みません。クライアントを切り替える前に元のセーブを保管してください。再生成待ちの情報はMeitou版独自のものです。
+自分のMOD環境をRE_KenshiからMeitou Clientに移行するために作成しました。
 
-## Build / ビルド
+## 導入方法
 
-Use the .NET 11 SDK and the Meitou Client 0.57.0 binaries. Run in PowerShell from the repository root. Replace the example path with the directory containing MeitouClient.dll, Meitou.Core.dll, Meitou.Data.dll, Meitou.Simulation.dll and 0Harmony.dll.
+1. Releasesから導入用ZIPをダウンロードして展開します。
+2. `PlayerOutpostNPCs_Meitou_Fork` フォルダーをKenshiの `mods` フォルダーにコピーします。
+3. Meitou Launcherで本MODを有効にします。
 
-.NET 11 SDKを使用します。下記のパスを上記5ファイルのあるフォルダーに変更し、リポジトリ直下で実行してください。
+RE_Kenshiおよび原作プラグインは不要です。
+
+## 使用方法
+
+プレイヤー拠点の完成済みの建物を選択し、「入居者を追加」を押します。
+入居させる派閥・部隊・内装プリセットを選択してください。
+
+既存の家具を残したい場合は **NONE** を選択してください。
+
+**内装プリセットを選択すると既存の家具が撤去されます。退去させても元の家具は復元されません。**
+
+入居者AIボタンおよびデバッグログは初期設定でOFFです。
+
+## セーブデータの互換性
+
+RE_Kenshi版でNPCを入居させた既存セーブデータの引き継ぎに対応しています。
+逆方向の互換性についても動作確認を行っています。
+
+クライアントを切り替える前にセーブデータのバックアップを推奨します。
+
+## RE_Kenshi版との違い
+
+- Meitou Client専用です。
+- ゲーム本体の処理が異なるため、一部のNPCの挙動やAI処理が異なる場合があります。
+- 町所属部隊、設備単体の所有権譲渡、屋外作業の拡張など、原作の実験的機能は含まれていません。
+- 部隊の再生成待ちに関する情報はMeitou版独自のものです。
+
+## Build / ビルド（開発者向け）
+
+Requires .NET 11 SDK and Meitou Client 0.57.0 binaries.
+
+Run the following commands in PowerShell from the repository root.
+Replace the example path with your Meitou Client installation directory.
+
+.NET 11 SDKを使用します。
+下記のパスをMeitouClient.dllが存在するフォルダーに変更し、リポジトリ直下で実行してください。
 
 ```powershell
 $client = "D:\Meitou\Meitou-0.57.0-win-x64"
 dotnet build .\src\PlayerOutpostNPCs_Meitou_Fork.csproj -c Release "-p:MeitouDir=$client"
 ```
 
-Output / 出力先 — `artifacts/PlayerOutpostNPCs_Meitou_Fork/`
+Output / 出力先
 
-For redistribution include the matching source, LICENSE and NOTICE.txt alongside the build. Game and client binaries are not included.
+`artifacts/PlayerOutpostNPCs_Meitou_Fork/`
 
-再配布用にはビルド結果に対応ソース、LICENSE、NOTICE.txtを添えてください。ゲーム本体およびクライアントのDLLは同梱していません。
+## Credits
 
-## License / ライセンス
+- Original mod and implementation: mxork
+- Unofficial Meitou Client port: lolulile
+- [Original GitHub repository](https://github.com/mxork/kenshi-PlayerOutpostNPCs)
+- [Original Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3852227314)
 
-GNU GPL v3. See [LICENSE](LICENSE) and [NOTICE.txt](NOTICE.txt).
+## License
+
+GNU General Public License v3.0
+
+See [LICENSE](LICENSE) and [NOTICE.txt](NOTICE.txt).

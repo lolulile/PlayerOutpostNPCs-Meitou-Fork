@@ -12,9 +12,9 @@ Originally developed for personal use while migrating from RE_Kenshi to Meitou C
 
 **[Download the latest release / 最新版をダウンロード](https://github.com/lolulile/PlayerOutpostNPCs-Meitou-Fork/releases/latest)**
 
-Download the `_Install.zip` file from Assets. No compilation is required.
+Download `PlayerOutpostNPCs-Meitou-Fork-vX.X.X.zip` from Assets. No compilation is required.
 
-Assetsから末尾が `_Install.zip` のファイルをダウンロードしてください。
+Assetsから `PlayerOutpostNPCs-Meitou-Fork-vX.X.X.zip` をダウンロードしてください。
 ご自身でビルドする必要はありません。
 
 ## Installation

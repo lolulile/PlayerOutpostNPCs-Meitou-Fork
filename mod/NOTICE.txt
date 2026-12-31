@@ -1,0 +1,10 @@
+[Meitou Client] Player Outpost NPCs (Fork) v0.0.41
+Original Player Outpost NPCs for RE_Kenshi by mxork
+https://github.com/mxork/kenshi-PlayerOutpostNPCs
+https://steamcommunity.com/sharedfiles/filedetails/?id=3852227314
+
+Unofficial C# port by lolulile, 2026-12-31.
+Adapted resident management, UI, simulation hooks and save handling for Meitou Client.
+This port is distributed under GNU GPL version 3. See LICENSE.
+No warranty. Kenshi and Meitou Client are separate dependencies.
+Build instructions are in README.md.

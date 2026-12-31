@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net11.0</TargetFramework>
+<ImplicitUsings>enable</ImplicitUsings>
+<Nullable>enable</Nullable>
+<Version>0.0.41</Version>
+<GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+<MeitouDir Condition="'$(MeitouDir)'==''">C:/MeitouDev/Client/0.57.0/Meitou-0.57.0-win-x64</MeitouDir>
+</PropertyGroup>
+<ItemGroup>
+<Reference Include="$(MeitouDir)/0Harmony.dll" Private="false"/>
+<Reference Include="$(MeitouDir)/Meitou.Data.dll" Private="false" />
+<Reference Include="$(MeitouDir)/Meitou.Core.dll" Private="false" />
+<Reference Include="$(MeitouDir)/Meitou.Simulation.dll" Private="false"/>
+<Reference Include="$(MeitouDir)/MeitouClient.dll" Private="false"/>
+</ItemGroup>
+<Target Name="StageMod" AfterTargets="Build">
+  <PropertyGroup>
+    <ModDir>$(MSBuildProjectDirectory)/../artifacts/PlayerOutpostNPCs_Meitou_Fork</ModDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ModFiles Include="$(MSBuildProjectDirectory)/../mod/PlayerOutpostNPCs_Meitou_Fork/*" />
+  </ItemGroup>
+  <Copy SourceFiles="@(ModFiles);$(TargetPath)" DestinationFolder="$(ModDir)" />
+</Target>
+</Project>

@@ -24,8 +24,19 @@ internal static partial class Residents
         due = AccessTools.Field(slotType, "DueAt"), slotId = AccessTools.Field(slotType, "Id"),
         slotOwner = AccessTools.Field(slotType, "Owner");
     static readonly System.Reflection.MethodInfo fill = AccessTools.Method(typeof(ItemSlots), "Fill");
-    static readonly Action<ItemSlots, World, PopulationData, int, TownBuilding, int, IReadOnlyList<GroundItem>> addSlots =
-        Method<Action<ItemSlots, World, PopulationData, int, TownBuilding, int, IReadOnlyList<GroundItem>>>(typeof(ItemSlots), "AddSlots");
+    delegate bool AddItems(ItemSlots slots, World w, PopulationData data, int site, TownBuilding home, int owner, IReadOnlyList<GroundItem> items);
+    static readonly AddItems addSlots = BindSlots();
+    static AddItems BindSlots()
+    {
+        var method = AccessTools.Method(typeof(ItemSlots), "AddSlots");
+        if (method.ReturnType == typeof(bool)) return method.CreateDelegate<AddItems>();
+        var legacy = method.CreateDelegate<Action<ItemSlots, World, PopulationData, int, TownBuilding, int, IReadOnlyList<GroundItem>>>();
+        return (slots, w, data, site, home, owner, items) =>
+        {
+            legacy(slots, w, data, site, home, owner, items);
+            return false;
+        };
+    }
     static readonly Action<InteriorSave, SaveGame, World, GameDatabase, TownBuilding, FcsRecord, ulong> furnish =
         Method<Action<InteriorSave, SaveGame, World, GameDatabase, TownBuilding, FcsRecord, ulong>>(typeof(InteriorSave), "Furnish");
 
@@ -69,7 +80,9 @@ internal static partial class Residents
                 Hand.Read(r, "isInsideBuilding") == Hand.Read(state, "handle"));
         var all = (IList)AccessTools.Field(typeof(ItemSlots), "_all").GetValue(w.ItemSlots)!;
         int first = all.Count;
-        addSlots(w.ItemSlots, w, d, -1, home, b.Owner, legacy ? w.GroundItems.All : []);
+        // Since 0.63, true means a saved item was laid, not that slots were registered.
+        if (addSlots(w.ItemSlots, w, d, -1, home, b.Owner, legacy ? w.GroundItems.All : []) && w.Saved is { } saved)
+            AccessTools.Method(typeof(SavedPopulation), "ResolveOwners").Invoke(saved, [w]);
         houses.Add(b.Id, home);
         var loaded = state == null || legacy ? null : w.GroundItems.All.Where(g => g.Slot == null && g.Item.Saved != null)
             .ToLookup(g => g.Item.Saved!.StringId);

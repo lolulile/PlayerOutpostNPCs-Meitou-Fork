@@ -3,9 +3,8 @@
 <TargetFramework>net11.0</TargetFramework>
 <ImplicitUsings>enable</ImplicitUsings>
 <Nullable>enable</Nullable>
-<Version>0.0.41</Version>
+<Version>0.0.42</Version>
 <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
-<MeitouDir Condition="'$(MeitouDir)'==''">C:/MeitouDev/Client/0.57.0/Meitou-0.57.0-win-x64</MeitouDir>
 </PropertyGroup>
 <ItemGroup>
 <Reference Include="$(MeitouDir)/0Harmony.dll" Private="false"/>

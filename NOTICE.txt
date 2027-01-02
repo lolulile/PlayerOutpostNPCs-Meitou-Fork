@@ -1,4 +1,4 @@
-[Meitou Client] Player Outpost NPCs (Fork) v0.0.41
+[Meitou Client] Player Outpost NPCs (Fork) v0.0.42
 Original Player Outpost NPCs for RE_Kenshi by mxork
 https://github.com/mxork/kenshi-PlayerOutpostNPCs
 https://steamcommunity.com/sharedfiles/filedetails/?id=3852227314

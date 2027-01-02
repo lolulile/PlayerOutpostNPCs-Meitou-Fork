@@ -9,7 +9,7 @@ using Meitou.Data.Fcs;
 using Meitou.Simulation.Population;
 using Meitou.Simulation.Saving;
 
-[assembly: System.Reflection.AssemblyVersion("0.0.41.0")]
+[assembly: System.Reflection.AssemblyVersion("0.0.42.0")]
 namespace PlayerOutpostNPCs.MeitouFork;
 
 public sealed partial class Plugin : IMod

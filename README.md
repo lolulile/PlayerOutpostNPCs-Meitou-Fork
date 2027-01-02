@@ -1,6 +1,6 @@
 # [Meitou Client] Player Outpost NPCs (Fork)
 
-**v0.0.41 · Meitou Client 0.57.0 · API 11 · Single player**
+**v0.0.42 · Meitou Client 0.64.0 · API 11 · Single player**
 
 An unofficial C# port by lolulile of [mxork's Player Outpost NPCs](https://github.com/mxork/kenshi-PlayerOutpostNPCs).
 
@@ -93,18 +93,17 @@ RE_Kenshi版でNPCを入居させた既存セーブデータの引き継ぎに�
 
 ## Build / ビルド（開発者向け）
 
-Requires .NET 11 SDK and Meitou Client 0.57.0 binaries.
+Use .NET SDK 11.0.101 and the Windows x64 release of Meitou Client 0.64.0. From the repository root, run the following command to build the plugin and check loading through ModHost.
 
-Run the following commands in PowerShell from the repository root.
-Replace the example path with your Meitou Client installation directory.
-
-.NET 11 SDKを使用します。
-下記のパスをMeitouClient.dllが存在するフォルダーに変更し、リポジトリ直下で実行してください。
+.NET SDK 11.0.101 と Meitou Client 0.64.0 の Windows x64 版を使用します。リポジトリ直下で次のコマンドを実行すると、ビルドと ModHost の読み込み試験を行います。
 
 ```powershell
-$client = "D:\Meitou\Meitou-0.57.0-win-x64"
-dotnet build .\src\PlayerOutpostNPCs_Meitou_Fork.csproj -c Release "-p:MeitouDir=$client"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build-Test.ps1
 ```
+
+The script uses the launcher's InstallFolder and checks the five reference DLLs. For a separate installation, append `-MeitouDir` followed by the folder containing MeitouClient.dll.
+
+ランチャーの InstallFolder を参照し、対象版の DLL 5点を照合します。手動配置の場合は `-MeitouDir` で MeitouClient.dll のあるフォルダーを指定してください。
 
 Output / 出力先
 

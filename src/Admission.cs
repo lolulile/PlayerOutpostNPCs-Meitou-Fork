@@ -126,8 +126,7 @@ internal static partial class Residents
             }
         }
         AccessTools.Property(made.GetType(), "NearY").SetValue(made, b.Position.Y);
-        var spawn = AccessTools.Method(typeof(PopulationSystem), "SpawnSquad");
-        var s = (Squad)spawn.Invoke(pop, [w, made, null, 100f, false, -1, false, 0f, false, null, false, -1, spawn.GetParameters()[12].DefaultValue, false])!;
+        var s = SpawnResident(pop, w, made, false);
         if (s.Members.Count == 0) return false;
         if (layout != "") ReplaceInterior(w, b);
         b.Owner = fac;
@@ -171,7 +170,7 @@ internal static partial class Residents
         int groupKey = 1;
         foreach (var (builtMate, mid) in extra)
         {
-            var group = (Squad)spawn.Invoke(pop, [w, builtMate, null, 100f, false, -1, false, 0f, false, null, false, -1, spawn.GetParameters()[12].DefaultValue, false])!;
+            var group = SpawnResident(pop, w, builtMate, false);
             if (group.Members.Count == 0) { w.Squads.Remove(group.Id); continue; }
             var secondary = h with { Template = mid, Mate = true, GroupKey = d.Db.Find(mid)!.GetReferences("slaves").Count > 0 ? ++groupKey : 0 };
             group.HomeBuilding = Residence(w, b, secondary, mid);

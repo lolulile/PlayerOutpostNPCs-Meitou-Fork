@@ -82,8 +82,7 @@ internal static partial class Residents
             var made = AccessTools.Method(typeof(PopulationSystem), "BuildOne").Invoke(pop, [t, faction, d.FactionRecord(faction), key, w.Seed, at, 0, null, -1, null, w.Tick, null, null]);
             if (made == null) return;
             AccessTools.Property(made.GetType(), "NearY").SetValue(made, b.Position.Y);
-            var spawn = AccessTools.Method(typeof(PopulationSystem), "SpawnSquad");
-            var s = (Squad)spawn.Invoke(pop, [w, made, null, 100f, false, -1, false, 0f, false, null, false, -1, CharacterSpawnKind.PlatoonRegenerate, true])!;
+            var s = SpawnResident(pop, w, made, true);
             if (s.Members.Count == 0) { w.Squads.Remove(s.Id); return; }
             var next = h.Mate ? h : h with { Resident = Hand.Null };
             if (!h.Mate) r.Active[id] = next;
